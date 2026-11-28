@@ -11,8 +11,9 @@ Python + `uv` for `scripts/`, `just` as the task runner. `README.md` covers the 
 
 - **`themes/dist/` is committed and nothing in CI checks it for drift.** Regenerate and commit it in the
   same change as any palette or template edit, or stale output ships unnoticed
-- **there are no tests.** `just test` succeeds trivially if the `.no-tests` sentinel is present and fails
-  loudly if it is not, so do not delete it unless you are adding a real test command in the same change
+- **tests cover only the pure helpers in `scripts/`.** `tests/` imports `render` and `bundle` as top-level
+  modules via pytest's `pythonpath` and ty's `extra-paths`; nothing tests the rendered output, so the render
+  is still the gate for palette and template edits
 - **`themes/dist/` stays committed.** theme.pivoshenko.dev reads it, so never leave it
   cleaned; after `just clean`, run `just render-themes` again
 - **`=#{{` is rewritten to `={{` before rendering** (see below), so a literal `#` immediately before an
@@ -25,11 +26,11 @@ Python + `uv` for `scripts/`, `just` as the task runner. `README.md` covers the 
 
 ## Verifying a change
 
-There are no tests, so the render is the gate. After any palette or template edit run `just render-themes`,
-then `git status themes/dist`: the changed files should be exactly the ones you intended. Unexpected churn
-means you touched something shared by other ports; no churn at all means your edit never reached the
-renderer. Run `just check` before a PR - Python linting runs from the project venv, so run `just install`
-first.
+The tests do not check `themes/dist/`, so the render is the gate. After any palette or template edit run
+`just render-themes`, then `git status themes/dist`: the changed files should be exactly the ones you
+intended. Unexpected churn means you touched something shared by other ports; no churn at all means your
+edit never reached the renderer. Run `just check` before a PR - Python linting runs from the project venv,
+so run `just install` first.
 
 ## The render pipeline
 
