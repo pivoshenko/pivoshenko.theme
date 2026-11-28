@@ -5,10 +5,24 @@ vatra_lib_url := "https://gist.githubusercontent.com/pivoshenko/4966a9fda130dbd5
 default:
     @just --list
 
-install: install-package
+audit: audit-package audit-workflows
 
-install-package:
-    uv sync --all-groups --all-extras
+audit-package:
+    uv audit --preview-features audit-command
+
+audit-workflows:
+    zizmor .github/workflows
+
+build: build-package
+
+build-package: render-themes
+
+check: lint audit test build
+
+clean: clean-package
+
+clean-package:
+    rm -rf themes/dist
 
 format: format-package
 
@@ -16,40 +30,18 @@ format-package:
     uv run ruff check --fix .
     uv run ruff format .
 
+install: install-package
+
+install-package:
+    uv sync --all-groups --all-extras
+
 lint: lint-package
 
 lint-package:
     uv run ruff check .
     uv run ty check .
 
-audit: audit-package
-
-audit-package:
-    uv audit --preview-features audit-command
-
-test: test-package
-
-test-package:
-    @[ -f .no-tests ] && echo "skipping (.no-tests sentinel)" || { echo "no test command, add tests or restore .no-tests" >&2; exit 1; }
-
-check: lint test build
-
-update: update-package
-
-update-package:
-    uv lock --upgrade
-    uv run uv-upsync
-
-build: build-package
-
-build-package: render-themes
-
-clean: clean-package
-
-clean-package:
-    rm -rf themes/dist
-
-render-themes: render-theme-morok render-theme-popil render-theme-vatra
+refresh: install update format check
 
 render-theme-morok:
     uv run scripts/render.py --palette themes/palettes/morok.json
@@ -62,3 +54,17 @@ render-theme-popil:
 render-theme-vatra:
     uv run scripts/render.py --palette themes/palettes/vatra.json
     uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/vatra.json --rewrite-import "{{ morok_lib_url }}" "{{ vatra_lib_url }}"
+
+render-themes: render-theme-morok render-theme-popil render-theme-vatra
+
+test: test-package
+
+test-package:
+    uv run pytest .
+
+update: update-package
+
+update-package:
+    uv lock --upgrade
+    uvx uv-upsync@latest
+
