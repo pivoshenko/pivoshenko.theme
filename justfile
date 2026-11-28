@@ -11,7 +11,7 @@ audit-package:
     uv audit --preview-features audit-command
 
 audit-workflows:
-    zizmor .github/workflows
+    zizmor .
 
 build: build-package
 
