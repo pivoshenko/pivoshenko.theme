@@ -243,6 +243,18 @@ non-Fish shell, lift the two quoted strings into your own `export`.
 
 </details>
 
+#### Rex
+
+<details>
+<summary>Install</summary>
+
+Rex imports Ghostty theme files, so it uses the Ghostty port.
+
+1. Import [`themes/dist/ghostty/<flavor>.conf`](themes/dist/ghostty/) as a custom theme in Rex's appearance settings and select it as the dark theme
+2. Turn Display P3 off (`defaults write com.superlogical.rex Workspace.terminalUsesDisplayP3 -bool false`), or Rex reads the sRGB palette as P3 and oversaturates every color
+
+</details>
+
 #### Spicetify
 
 <details>
