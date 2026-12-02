@@ -196,6 +196,16 @@ app's own colors.
 
 </details>
 
+#### Herdr App
+
+<details>
+<summary>Install</summary>
+
+1. Copy [`themes/dist/herdr-app/<flavor>.json`](themes/dist/herdr-app/) to `~/.config/herdr-app/themes/<flavor>.json`
+2. Set `"theme": "<flavor>"` in `~/.config/herdr-app/settings.json`
+
+</details>
+
 #### K9s
 
 <details>
