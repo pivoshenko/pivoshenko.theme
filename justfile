@@ -5,10 +5,13 @@ vatra_lib_url := "https://gist.githubusercontent.com/pivoshenko/4966a9fda130dbd5
 default:
     @just --list
 
-audit: audit-package audit-workflows
+audit: audit-package audit-leaks audit-workflows
 
 audit-package:
     uv audit --preview-features audit-command
+
+audit-leaks:
+    betterleaks git . --no-banner --redact
 
 audit-workflows:
     zizmor .
