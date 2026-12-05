@@ -15,7 +15,7 @@ Python + `uv` for `scripts/`, `just` as the task runner. `README.md` covers the 
   modules via pytest's `pythonpath` and ty's `extra-paths`; nothing tests the rendered output, so the render
   is still the gate for palette and template edits
 - **`themes/dist/` stays committed.** theme.pivoshenko.dev reads it, so never leave it
-  cleaned; after `just clean`, run `just render-themes` again
+  deleted; if it is, run `just build` again
 - **`=#{{` is rewritten to `={{` before rendering** (see below), so a literal `#` immediately before an
   expression is silently swallowed
 - **a color slot added to one palette must be added to all three.** The Jinja environment uses
@@ -27,7 +27,7 @@ Python + `uv` for `scripts/`, `just` as the task runner. `README.md` covers the 
 ## Verifying a change
 
 The tests do not check `themes/dist/`, so the render is the gate. After any palette or template edit run
-`just render-themes`, then `git status themes/dist`: the changed files should be exactly the ones you
+`just build`, then `git status themes/dist`: the changed files should be exactly the ones you
 intended. Unexpected churn means you touched something shared by other ports; no churn at all means your
 edit never reached the renderer. Run `just check` before a PR - Python linting runs from the project venv,
 so run `just install` first.
@@ -64,7 +64,7 @@ site's port grid like any other.
 ## Adding a port
 
 1. add `themes/templates/<tool>/theme.<ext>.jinja`
-2. `just render-themes`
+2. `just build`
 3. commit the generated `themes/dist/<tool>/{morok,popil,vatra}.<ext>` alongside the template
 4. add an install section to `README.md` under `## Ports`
 5. update the site's port metadata (group, description, README anchor, swatches, icon) so the new port is

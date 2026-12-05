@@ -5,7 +5,7 @@ description: Drive the pivoshenko.theme generator (scripts/render.py and scripts
 
 # Verify pivoshenko.theme
 
-The product is a code generator, not a running app. Its user surface is the render CLI (`scripts/render.py`, `scripts/bundle.py`, wrapped by `just render-themes`) and the files it writes, which people load into real tools. Verifying means rendering into a scratch directory, comparing against the committed `themes/dist/`, and loading the output into the tools that consume it. Secondary surfaces this skill does not drive: theme.pivoshenko.dev (the site that reads `themes/dist/`) and the ports with no headless validator here (helix, zed, k9s, telegram, and the rest).
+The product is a code generator, not a running app. Its user surface is the render CLI (`scripts/render.py`, `scripts/bundle.py`, wrapped by `just build`) and the files it writes, which people load into real tools. Verifying means rendering into a scratch directory, comparing against the committed `themes/dist/`, and loading the output into the tools that consume it. Secondary surfaces this skill does not drive: theme.pivoshenko.dev (the site that reads `themes/dist/`) and the ports with no headless validator here (helix, zed, k9s, telegram, and the rest).
 
 All commands run from the repo root through `.claude/skills/verify-pivoshenko-theme/verify.sh` (below as `$V`). Claude Code does not keep shell variables between Bash calls, so prefix each call with `VERIFY_RUN=<id>` or set both in the same call.
 
@@ -15,7 +15,7 @@ There is no server. Launch means the venv exists and a run directory is created.
 
 1. `just install` once if `$V doctor` reports the venv missing
 2. `V=.claude/skills/verify-pivoshenko-theme/verify.sh; $V init` prints a run id such as `20261205-132916-84285`. It creates `<root>/<id>/work/` and `<root>/<id>/evidence/`, where `<root>` is `${VERIFY_ROOT:-$TMPDIR}/pivoshenko-theme-verify`. macOS purges `$TMPDIR` over time, so set `VERIFY_ROOT` to a lasting directory when the evidence has to outlive the session
-3. `VERIFY_RUN=<id> $V render all` (or one flavor) runs the exact `just render-theme-<flavor>` pipeline - `render.py --palette themes/palettes/<flavor>.json` plus `bundle.py` with the justfile's `--rewrite-import` gist URLs - but with `--output-dir <work>/dist`, so the committed tree is never written
+3. `VERIFY_RUN=<id> $V render all` (or one flavor) runs the exact per-flavor pipeline from `just build-package` - `render.py --palette themes/palettes/<flavor>.json` plus `bundle.py` with the justfile's `--rewrite-import` gist URLs - but with `--output-dir <work>/dist`, so the committed tree is never written
 
 Ready means each flavor printed `OK: rendered <flavor> ... (34 templates)` (the count tracks `find themes/templates -name '*.jinja' | wc -l`). A failed render prints the log tail and names `evidence/render-<flavor>.log`.
 
@@ -28,8 +28,7 @@ The helper calls `.venv/bin/python` directly instead of `uv run`, because `uv ru
 ## Isolation
 
 - Scratch runs are fully isolated: each `init` gets its own work dir, and bat runs with its own `BAT_CONFIG_DIR` / `BAT_CACHE_PATH`, Chrome with its own `--user-data-dir`. Any number can run side by side
-- The in-place path (`just render-themes`) writes the shared, committed `themes/dist/` and cannot run side by side with another in-place run or with a teammate's uncommitted render. Use it only as the final step of a palette or template edit, never as a verification probe
-- `just clean` deletes `themes/dist/`. Never run it during verification
+- The in-place path (`just build`) writes the shared, committed `themes/dist/` and cannot run side by side with another in-place run or with a teammate's uncommitted render. Use it only as the final step of a palette or template edit, never as a verification probe
 
 ## Drive
 

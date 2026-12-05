@@ -8,7 +8,7 @@ This directory is the maintained source for verifying what a user of pivoshenko.
 - `$V doctor` exits 0 and shows the expected HEAD
 - A run id from `$V init`, passed as `VERIFY_RUN=<id>` on every later call
 - `VERIFY_RUN=<id> $V render all` printed `OK: rendered` for all three flavors
-- Never run `just render-themes` or `just clean` as a probe. Both write the committed `themes/dist/`
+- Never run `just build` as a probe. It writes the committed `themes/dist/`
 
 ## Driving Conventions
 

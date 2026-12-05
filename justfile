@@ -7,6 +7,22 @@ default:
 
 audit: audit-package audit-leaks audit-workflows
 
+build: build-package
+
+check: lint audit test build
+
+format: format-package
+
+install: install-package
+
+lint: lint-package
+
+refresh: install update format check
+
+test: test-package
+
+update: update-package
+
 audit-package:
     uv audit --preview-features audit-command
 
@@ -16,58 +32,28 @@ audit-leaks:
 audit-workflows:
     zizmor .
 
-build: build-package
-
-build-package: render-themes
-
-check: lint audit test build
-
-clean: clean-package
-
-clean-package:
-    rm -rf themes/dist
-
-format: format-package
+build-package:
+    uv run scripts/render.py --palette themes/palettes/morok.json
+    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/morok.json
+    uv run scripts/render.py --palette themes/palettes/popil.json
+    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/popil.json --rewrite-import "{{ morok_lib_url }}" "{{ popil_lib_url }}"
+    uv run scripts/render.py --palette themes/palettes/vatra.json
+    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/vatra.json --rewrite-import "{{ morok_lib_url }}" "{{ vatra_lib_url }}"
 
 format-package:
     uv run ruff check --fix .
     uv run ruff format .
 
-install: install-package
-
 install-package:
     uv sync --all-groups --all-extras
-
-lint: lint-package
 
 lint-package:
     uv run ruff check .
     uv run ty check .
 
-refresh: install update format check
-
-render-theme-morok:
-    uv run scripts/render.py --palette themes/palettes/morok.json
-    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/morok.json
-
-render-theme-popil:
-    uv run scripts/render.py --palette themes/palettes/popil.json
-    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/popil.json --rewrite-import "{{ morok_lib_url }}" "{{ popil_lib_url }}"
-
-render-theme-vatra:
-    uv run scripts/render.py --palette themes/palettes/vatra.json
-    uv run scripts/bundle.py --styles-dir themes/userstyles/styles --output themes/dist/stylus/vatra.json --rewrite-import "{{ morok_lib_url }}" "{{ vatra_lib_url }}"
-
-render-themes: render-theme-morok render-theme-popil render-theme-vatra
-
-test: test-package
-
 test-package:
     uv run pytest .
-
-update: update-package
 
 update-package:
     uv lock --upgrade
     uvx uv-upsync@latest
-

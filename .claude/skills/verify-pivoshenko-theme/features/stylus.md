@@ -9,7 +9,7 @@
 
 ## How to Get to It (User POV)
 
-- Run `just render-theme-<flavor>`, which runs `bundle.py` after `render.py`
+- Run `just build`, which runs `bundle.py` after `render.py` for each flavor
 - In the Stylus popup, open `Manage`, then `Import`, and pick `themes/dist/stylus/<flavor>.json`, per the README's Userstyles section
 
 ## Driving It With verify.sh

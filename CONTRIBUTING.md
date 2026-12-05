@@ -78,14 +78,11 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just test` | Runs `test-package` |
 | `just test-package` | Runs the Python tests |
 | `just build` | Runs `build-package` |
-| `just build-package` | Renders every theme (`render-themes`) |
-| `just render-themes` | Renders the morok, popil and vatra palettes |
+| `just build-package` | Renders the morok, popil and vatra palettes into `themes/dist` |
 | `just check` | Runs `lint`, `audit`, `test`, and `build` in sequence |
 | `just refresh` | Runs `install`, `update`, `format`, then `check` |
 | `just update` | Runs `update-package` |
 | `just update-package` | Upgrades the Python dependencies |
-| `just clean` | Runs `clean-package` |
-| `just clean-package` | Removes rendered theme output in `themes/dist` |
 
 1. Fork the repository and clone your fork locally
 2. Create a branch using the naming pattern described below
