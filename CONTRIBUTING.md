@@ -71,8 +71,9 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just format-package` | Formats the Python code with Ruff |
 | `just lint` | Runs `lint-package` |
 | `just lint-package` | Lints and type-checks the Python code with Ruff and ty |
-| `just audit` | Runs `audit-package` and `audit-workflows` |
+| `just audit` | Runs `audit-package`, `audit-leaks`, and `audit-workflows` |
 | `just audit-package` | Checks the dependencies for known vulnerabilities (uv) |
+| `just audit-leaks` | Scans the git history for leaked secrets with betterleaks |
 | `just audit-workflows` | Audits the GitHub Actions workflows with zizmor |
 | `just test` | Runs `test-package` |
 | `just test-package` | Runs the Python tests |
@@ -99,7 +100,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | Two jobs on `ubuntu-24.04-arm`: `ci-package` installs the Python dependencies with uv on Python 3.14, then lints the palette renderer, audits the locked dependencies (`just audit-package`) and tests it through the `*-package` recipes; `ci-workflows` audits the workflows with zizmor |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | Three jobs on `ubuntu-24.04-arm`: `ci-package` installs the Python dependencies with uv on Python 3.14, then lints the palette renderer, audits the locked dependencies (`just audit-package`) and tests it through the `*-package` recipes; `ci-leaks` scans the full git history for leaked secrets with betterleaks (`just audit-leaks`); `ci-workflows` audits the workflows with zizmor |
 | Deploy | Push to `main` touching `themes/**`, `workflow_dispatch` | Rebuilds theme.pivoshenko.dev |
 
 CI must be green before a pull request is merged.
