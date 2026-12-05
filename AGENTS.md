@@ -32,6 +32,10 @@ intended. Unexpected churn means you touched something shared by other ports; no
 edit never reached the renderer. Run `just check` before a PR - Python linting runs from the project venv,
 so run `just install` first.
 
+To verify without touching `themes/dist/`, use the `verify-pivoshenko-theme` skill in
+`.claude/skills/verify-pivoshenko-theme/`: it renders into a scratch dir, reports drift against the committed
+tree, and checks the preview, ghostty, bat, and Stylus outputs in the real tools.
+
 ## The render pipeline
 
 ```
