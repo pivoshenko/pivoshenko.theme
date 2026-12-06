@@ -8,7 +8,7 @@
 
 ## Overview
 
-Dark themes focused on minimalism, simplicity and cross-tool consistency, shipped in three flavors:
+Minimal dark themes that look the same in every tool, shipped in three flavors:
 
 - **`Morok`** [mo-rok] - Ukrainian for "darkness" or "gloom". The starkest of the three: deepest floor,
   coolest tone, maximum contrast
@@ -24,7 +24,7 @@ All three share the same 14 named slots and every port template - only the value
 ## Usage
 
 Every port is generated from the source palettes in [`themes/palettes/`](themes/palettes/) against shared
-templates, which keeps the look consistent across tools and platforms. One file per tool per flavor:
+templates, so every tool gets the same colors. One file per tool per flavor:
 
 ```
 themes/dist/<tool>/<flavor>.<ext>    # <flavor> is morok, popil or vatra
@@ -34,8 +34,8 @@ Install steps below use `<flavor>` as a placeholder. Substitute it in **both** t
 in-tool identifier the step sets (`theme = "<flavor>"`, `palette = "<flavor>"`, `--theme="<flavor>"`,
 `skin: <flavor>`). Telegram is the one exception: it ships per-flavor deep links.
 
-See [pivoshenko.dotfiles](https://github.com/pivoshenko/pivoshenko.dotfiles) for a real-world setup
-consuming the theme across fish, starship, helix, ghostty, zed, k9s, bottom, lazygit, zellij, bat,
+See [pivoshenko.dotfiles](https://github.com/pivoshenko/pivoshenko.dotfiles) for a setup that uses
+the theme in fish, starship, helix, ghostty, zed, k9s, bottom, lazygit, zellij, bat,
 spicetify, and stylus.
 
 ## Ports
