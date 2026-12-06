@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://theme.pivoshenko.dev">
-    <img alt="pivoshenko.theme - My themes focused on minimalism, simplicity and cross-tool consistency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.theme/main/assets/preview_social_dark.png" width="800" />
+    <img alt="pivoshenko.theme - My themes focused on minimalism, simplicity and cross-tool consistency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.theme/main/assets/preview_social_dark.png" width="640" />
   </a>
 </p>
 
