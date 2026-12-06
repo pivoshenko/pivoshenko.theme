@@ -1,4 +1,8 @@
-# pivoshenko.theme
+<p align="center">
+  <a href="https://theme.pivoshenko.dev">
+    <img alt="pivoshenko.theme - My themes focused on minimalism, simplicity and cross-tool consistency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.theme/main/assets/preview_social_dark.png" width="800" />
+  </a>
+</p>
 
 <p align="left">
   <a href="https://stand-with-ukraine.pp.ua/">
