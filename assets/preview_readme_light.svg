@@ -1,0 +1,118 @@
+<!--
+  Light-theme twin of assets/preview_readme_dark.svg, same geometry, picked by the
+  README <picture> on a light GitHub theme. Panels become #f6f8fa with a #d0d7de
+  stroke and every color is darkened within its hue: text to 4.5:1, titles to 12:1,
+  swatches to 3:1 on the panel.
+  panel #111111, #1f1f1e, #1f1f1f -> #f6f8fa
+  stroke #212121, #323231, #353230 -> #d0d7de
+  text:
+  #78716c -> #78716c
+  #8da7d1 -> #4972b4
+  #91ab78 -> #62794b
+  #9b958a -> #777166
+  #a8a29e -> #77706b
+  #aa9983 -> #816f58
+  #d4aa5c -> #906b26
+  #e48d66 -> #bb5121
+  #e4e2de -> #35312b
+  #e7e5e4 -> #35312f
+  #ec7470 -> #de241d
+  #f3e0ba -> #402e0b
+  swatches:
+  #49a4bf -> #3f99b4
+  #52bde2 -> #219ac4
+  #58aea8 -> #4c9c96
+  #5ba7c5 -> #4298ba
+  #60bead -> #409e8d
+  #6cb7c0 -> #479ba5
+  #70b2a5 -> #549b8d
+  #7ec1c7 -> #479ba3
+  #7fb7bd -> #539aa1
+  #80a6d1 -> #6492c7
+  #8aaf86 -> #6c9b67
+  #8da1c7 -> #7890bd
+  #8da7d1 -> #7091c5
+  #91ab78 -> #7b995f
+  #a6bc6a -> #819844
+  #aa89c2 -> #a582bf
+  #ad8cc0 -> #a682bb
+  #afb6e9 -> #7f8adc
+  #b8b9d7 -> #8a8cbd
+  #b98dd2 -> #ae7bcb
+  #babcd8 -> #878bbb
+  #ce9db9 -> #bd7ba1
+  #d4a9ca -> #bc79ad
+  #d4aa5c -> #b68730
+  #d4b070 -> #b48736
+  #d69195 -> #cc777c
+  #d985c0 -> #d16cb3
+  #d99a6a -> #ce7c3d
+  #d99d8f -> #cb7a67
+  #dc99a4 -> #d07584
+  #ddc7c2 -> #b48378
+  #df7c7b -> #dc6e6d
+  #e2b54c -> #b5871d
+  #e2cfc6 -> #b5856e
+  #e38191 -> #de6c7f
+  #e48d66 -> #dd7241
+  #e6aea0 -> #d4755d
+  #ec7470 -> #ea6560
+  #edbdb4 -> #d97360
+  #f18c46 -> #e86912
+  #f7716e -> #f65956
+  #fd87a4 -> #fc507a
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
+  <text x="58" y="140" font-size="104" font-weight="700" fill="#35312b" xml:space="preserve">pivoshenko<tspan fill="#78716c">.</tspan><tspan fill="#de241d">t</tspan><tspan fill="#bb5121">h</tspan><tspan fill="#906b26">e</tspan><tspan fill="#62794b">m</tspan><tspan fill="#4972b4">e</tspan></text>
+  <rect x="60" y="190" width="1160" height="124" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+  <text x="92" y="246" font-size="38" font-weight="700" fill="#35312f">morok</text>
+  <text x="92" y="282" font-size="28" fill="#77706b">darkness</text>
+  <rect x="384" y="227" width="50" height="50" rx="10" fill="#b5856e"/>
+  <rect x="442" y="227" width="50" height="50" rx="10" fill="#d4755d"/>
+  <rect x="500" y="227" width="50" height="50" rx="10" fill="#bc79ad"/>
+  <rect x="558" y="227" width="50" height="50" rx="10" fill="#a582bf"/>
+  <rect x="616" y="227" width="50" height="50" rx="10" fill="#dc6e6d"/>
+  <rect x="674" y="227" width="50" height="50" rx="10" fill="#d07584"/>
+  <rect x="732" y="227" width="50" height="50" rx="10" fill="#ce7c3d"/>
+  <rect x="790" y="227" width="50" height="50" rx="10" fill="#b48736"/>
+  <rect x="848" y="227" width="50" height="50" rx="10" fill="#6c9b67"/>
+  <rect x="906" y="227" width="50" height="50" rx="10" fill="#4c9c96"/>
+  <rect x="964" y="227" width="50" height="50" rx="10" fill="#539aa1"/>
+  <rect x="1022" y="227" width="50" height="50" rx="10" fill="#3f99b4"/>
+  <rect x="1080" y="227" width="50" height="50" rx="10" fill="#7890bd"/>
+  <rect x="1138" y="227" width="50" height="50" rx="10" fill="#878bbb"/>
+  <rect x="60" y="328" width="1160" height="124" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+  <text x="92" y="384" font-size="38" font-weight="700" fill="#35312b">popil</text>
+  <text x="92" y="420" font-size="28" fill="#777166">ash</text>
+  <rect x="384" y="365" width="50" height="50" rx="10" fill="#b48378"/>
+  <rect x="442" y="365" width="50" height="50" rx="10" fill="#de6c7f"/>
+  <rect x="500" y="365" width="50" height="50" rx="10" fill="#bd7ba1"/>
+  <rect x="558" y="365" width="50" height="50" rx="10" fill="#a682bb"/>
+  <rect x="616" y="365" width="50" height="50" rx="10" fill="#ea6560"/>
+  <rect x="674" y="365" width="50" height="50" rx="10" fill="#cb7a67"/>
+  <rect x="732" y="365" width="50" height="50" rx="10" fill="#dd7241"/>
+  <rect x="790" y="365" width="50" height="50" rx="10" fill="#b68730"/>
+  <rect x="848" y="365" width="50" height="50" rx="10" fill="#7b995f"/>
+  <rect x="906" y="365" width="50" height="50" rx="10" fill="#549b8d"/>
+  <rect x="964" y="365" width="50" height="50" rx="10" fill="#479ba5"/>
+  <rect x="1022" y="365" width="50" height="50" rx="10" fill="#4298ba"/>
+  <rect x="1080" y="365" width="50" height="50" rx="10" fill="#7091c5"/>
+  <rect x="1138" y="365" width="50" height="50" rx="10" fill="#8a8cbd"/>
+  <rect x="60" y="466" width="1160" height="124" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="2"/>
+  <text x="92" y="522" font-size="38" font-weight="700" fill="#402e0b">vatra</text>
+  <text x="92" y="558" font-size="28" fill="#816f58">hearth fire</text>
+  <rect x="384" y="503" width="50" height="50" rx="10" fill="#d97360"/>
+  <rect x="442" y="503" width="50" height="50" rx="10" fill="#fc507a"/>
+  <rect x="500" y="503" width="50" height="50" rx="10" fill="#d16cb3"/>
+  <rect x="558" y="503" width="50" height="50" rx="10" fill="#ae7bcb"/>
+  <rect x="616" y="503" width="50" height="50" rx="10" fill="#f65956"/>
+  <rect x="674" y="503" width="50" height="50" rx="10" fill="#cc777c"/>
+  <rect x="732" y="503" width="50" height="50" rx="10" fill="#e86912"/>
+  <rect x="790" y="503" width="50" height="50" rx="10" fill="#b5871d"/>
+  <rect x="848" y="503" width="50" height="50" rx="10" fill="#819844"/>
+  <rect x="906" y="503" width="50" height="50" rx="10" fill="#409e8d"/>
+  <rect x="964" y="503" width="50" height="50" rx="10" fill="#479ba3"/>
+  <rect x="1022" y="503" width="50" height="50" rx="10" fill="#219ac4"/>
+  <rect x="1080" y="503" width="50" height="50" rx="10" fill="#6492c7"/>
+  <rect x="1138" y="503" width="50" height="50" rx="10" fill="#7f8adc"/>
+</svg>
