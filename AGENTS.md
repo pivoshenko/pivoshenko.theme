@@ -3,22 +3,26 @@
 Guidance for Claude Code when working in this repository.
 
 `pivoshenko.theme` renders three dark flavors (`morok`, `popil`, `vatra`) from JSON palettes into per-tool
-ports, plus Stylus userstyles. No runtime library - it is a code generator plus its generated output.
-Python + `uv` for `scripts/`, `just` as the task runner. `README.md` covers the flavors and every port,
-`CONTRIBUTING.md` the `just` table, CI, and commit rules.
+ports, plus [Stylus](https://github.com/openstyles/stylus) userstyles. No runtime library - it is a code generator plus its generated output.
+Python + [uv](https://docs.astral.sh/uv) for `scripts/`, [`just`](https://github.com/casey/just) as the task runner. `README.md` covers the flavors and every port.
+
+## Docs
+
+- `CONTRIBUTING.md` - setup, the `just` table, branch, commit and pull request rules
+- `docs/deployment/ci_cd.md` - the CI and Deploy workflows, their triggers and jobs
 
 ## Landmines
 
 - **`themes/dist/` is committed and nothing in CI checks it for drift.** Regenerate and commit it in the
   same change as any palette or template edit, or stale output ships unnoticed
 - **Tests cover only the pure helpers in `scripts/`.** `tests/` imports `render` and `bundle` as top-level
-  modules via pytest's `pythonpath` and ty's `extra-paths`; nothing tests the rendered output, so the render
+  modules via [pytest](https://github.com/pytest-dev/pytest)'s `pythonpath` and [ty](https://docs.astral.sh/ty)'s `extra-paths`; nothing tests the rendered output, so the render
   is still the gate for palette and template edits
 - **`themes/dist/` stays committed.** theme.pivoshenko.dev reads it, so never leave it
   deleted; if it is, run `just build` again
 - **`=#{{` is rewritten to `={{` before rendering** (see below), so a literal `#` immediately before an
   expression is silently swallowed
-- **A color slot added to one palette must be added to all three.** The Jinja environment uses
+- **A color slot added to one palette must be added to all three.** The [Jinja](https://github.com/pallets/jinja) environment uses
   `StrictUndefined`, so the other two flavors fail the render hard instead of emitting an empty string
 - **`themes/userstyles/lib/` is gitignored and has no generator recipe.** The authoritative copies are the
   hosted gists pinned at the top of the `justfile`; the local files exist only for offline Less resolution.

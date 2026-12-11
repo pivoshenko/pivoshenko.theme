@@ -7,14 +7,13 @@
     - [How to Submit an Enhancement](#how-to-submit-an-enhancement)
   - [Code Contributions](#code-contributions)
     - [Local Development](#local-development)
-    - [CI/CD](#cicd)
     - [Branches](#branches)
     - [Commits](#commits)
     - [Pull Requests](#pull-requests)
 
 Thank you for taking the time to contribute.
 
-These guidelines keep contributions consistent and easy to review across repositories. Maintainers may adapt them when needed.
+These guidelines are intended to make contributions consistent and easy to review across repositories. They are guidance, not hard instructions, and maintainers may adapt them when needed.
 
 ## Reporting Bugs
 
@@ -35,8 +34,7 @@ Open a bug report and provide the following:
 - Relevant environment details (for example OS, runtime, browser, framework versions)
 - Logs, stack traces, screenshots, or recordings when useful
 
-If the issue is intermittent, describe how often it happens and known triggers.
-If the issue appeared after a change, mention the last known working version or commit if available.
+If the issue is intermittent, describe how often it happens and known triggers. If the issue appeared after a change, mention the last known working version or commit if available.
 
 ## Suggesting Enhancements
 
@@ -59,7 +57,7 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This repo needs [uv](https://docs.astral.sh/uv) with Python 3.15 for the palette renderer, and `just`.
+This project needs [uv](https://docs.astral.sh/uv) with Python 3.15 for the palette renderer, plus [betterleaks](https://github.com/betterleaks/betterleaks) and [zizmor](https://github.com/zizmorcore/zizmor) for `just audit`.
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
@@ -68,9 +66,9 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just install` | Runs `install-package` |
 | `just install-package` | Installs the Python dependencies, including every group and extra |
 | `just format` | Runs `format-package` |
-| `just format-package` | Formats the Python code with Ruff |
+| `just format-package` | Formats the Python code with [Ruff](https://docs.astral.sh/ruff) |
 | `just lint` | Runs `lint-package` |
-| `just lint-package` | Lints and type-checks the Python code with Ruff and ty |
+| `just lint-package` | Lints and type-checks the Python code with Ruff and [ty](https://docs.astral.sh/ty) |
 | `just audit` | Runs `audit-package`, `audit-leaks`, and `audit-workflows` |
 | `just audit-package` | Checks the dependencies for known vulnerabilities (uv) |
 | `just audit-leaks` | Scans the git history for leaked secrets with betterleaks |
@@ -91,32 +89,22 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
 
-### CI/CD
-
-Workflows live in `.github/workflows`:
-
-| Workflow | Trigger | What it does |
-| --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | Three jobs on `ubuntu-26.04-arm`: `ci-package` installs the Python dependencies with uv on Python 3.15, then lints the palette renderer, audits the locked dependencies (`just audit-package`) and tests it through the `*-package` recipes; `ci-leaks` scans the full git history for leaked secrets with betterleaks (`just audit-leaks`); `ci-workflows` audits the workflows with zizmor |
-| Deploy | Push to `main` touching `themes/**`, `workflow_dispatch` | Rebuilds theme.pivoshenko.dev |
-
-CI must be green before a pull request is merged.
+What CI runs, and what redeploys theme.pivoshenko.dev, are in [`docs/deployment/ci_cd.md`](docs/deployment/ci_cd.md).
 
 ### Branches
 
-Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits.
-The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
+Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits. The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
 
 Examples:
 
 ```
-feat/github-token-refresh
-fix/private-repo-archive-auth
-docs/update-sync-flow-diagram
-refactor/mcps-schema-alignment
+feat/herdr-app-port
+fix/ghostty-palette-indices
+docs/ports-install-steps
+refactor/render-context-roles
 ```
 
-A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect easier.
+A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
 
 ### Commits
 
@@ -133,7 +121,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is truly cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `theme`, `palettes`, `userstyles`, `just`, `deps`, `readme`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
@@ -148,7 +136,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 | `test`     | Adding, updating, or fixing tests without changing production code                                      |
 | `chore`    | Maintenance tasks that don't affect source code or tests (dependency bumps, config tweaks, .gitignore)  |
 | `ci`       | Changes to CI/CD configuration and scripts (GitHub Actions, workflows, pipelines)                       |
-| `build`    | Changes to the build system or external dependencies (Cargo.toml, build scripts, Makefile)              |
+| `build`    | Changes to the build system or external dependencies (manifests, build scripts, justfile)               |
 | `perf`     | A code change that improves performance without altering functionality                                  |
 | `style`    | Formatting-only changes (whitespace, semicolons, linting) with no logic changes                         |
 | `design`   | Changes to visual or UI design assets and layout                                                        |
@@ -157,10 +145,10 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(sync): support skills source sub-directory selection
-fix(github): url-encode git refs in API tarball endpoint
-refactor(mcps): align mcps[] schema with skills[]
-docs(config): document browser URL auto-rewriting for --config
+feat(theme): add the herdr desktop app port
+fix(userstyles): rewrite the lib import for every flavor
+refactor(palettes): resolve role aliases from the roles block
+build(just): scan git history for leaks with betterleaks
 ```
 
 ### Pull Requests
@@ -168,6 +156,7 @@ docs(config): document browser URL auto-rewriting for --config
 - Fill out the pull request template completely
 - Keep the pull request focused and scoped to one change set
 - Ensure tests and checks pass before requesting review
+- CI must be green before a pull request is merged
 - Update documentation when behavior or interfaces change
 - Respond to review feedback and keep the branch up to date with the target branch
 

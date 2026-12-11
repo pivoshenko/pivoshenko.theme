@@ -278,7 +278,7 @@ Rex imports Ghostty theme files, so it uses the Ghostty port.
 <summary>Install</summary>
 
 1. Copy [`themes/dist/spicetify/<flavor>.color.ini`](themes/dist/spicetify/) to `~/.config/spicetify/Themes/<flavor>/color.ini`
-2. Set `current_theme = <flavor>` in your Spicetify config
+2. Set `current_theme = <flavor>` in your [Spicetify](https://github.com/spicetify/cli) config
 3. Run `spicetify apply`
 
 </details>
@@ -352,7 +352,7 @@ Platform-specific source files for all three flavors live in [`themes/dist/teleg
 <details>
 <summary>Usage</summary>
 
-For Next.js / Tailwind 3 sites in the pivoshenko.* ecosystem.
+For [Next.js](https://github.com/vercel/next.js) / [Tailwind](https://github.com/tailwindlabs/tailwindcss) 3 sites in the pivoshenko.* ecosystem.
 
 ```ts
 // tailwind.config.ts
