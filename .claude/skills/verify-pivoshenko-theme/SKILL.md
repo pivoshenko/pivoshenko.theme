@@ -32,15 +32,15 @@ The helper calls `.venv/bin/python` directly instead of `uv run`, because `uv ru
 
 ## Drive
 
-| Command | What it proves |
-| --- | --- |
-| `VERIFY_RUN=<id> $V render <flavor\|all>` | The generator runs end to end for that flavor |
-| `VERIFY_RUN=<id> $V drift <flavor\|all>` | The committed `themes/dist/` equals a fresh render: reports `CHANGED`, `NEW` (not committed), `STALE` (committed, nothing renders it). Exit 1 on drift |
-| `VERIFY_RUN=<id> $V preview <flavor>` | `preview/<flavor>.html` loads in headless Chrome, screenshot written, DOM title and palette hexes present |
-| `VERIFY_RUN=<id> $V ghostty <flavor>` | Ghostty's own parser accepts the theme, and installed by name in a scratch config dir (`themes/<flavor>` plus `theme = <flavor>`) it resolves palette slot 1 / background to the palette's `red` / `base` |
-| `VERIFY_RUN=<id> $V bat <flavor>` | bat builds the theme into an isolated cache, lists it, and highlights a sample with at least 3 palette colors in its 24-bit escapes |
-| `VERIFY_RUN=<id> $V stylus <flavor>` | The Stylus bundle parses, bundles every userstyle, and every style imports this flavor's lib gist and no other flavor's |
-| `VERIFY_RUN=<id> $V cleanup` | Removes the work dir and records `git status` after the run |
+| Command                                   | What it proves                                                                                                                                                                                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VERIFY_RUN=<id> $V render <flavor\|all>` | The generator runs end to end for that flavor                                                                                                                                                             |
+| `VERIFY_RUN=<id> $V drift <flavor\|all>`  | The committed `themes/dist/` equals a fresh render: reports `CHANGED`, `NEW` (not committed), `STALE` (committed, nothing renders it). Exit 1 on drift                                                    |
+| `VERIFY_RUN=<id> $V preview <flavor>`     | `preview/<flavor>.html` loads in headless Chrome, screenshot written, DOM title and palette hexes present                                                                                                 |
+| `VERIFY_RUN=<id> $V ghostty <flavor>`     | Ghostty's own parser accepts the theme, and installed by name in a scratch config dir (`themes/<flavor>` plus `theme = <flavor>`) it resolves palette slot 1 / background to the palette's `red` / `base` |
+| `VERIFY_RUN=<id> $V bat <flavor>`         | bat builds the theme into an isolated cache, lists it, and highlights a sample with at least 3 palette colors in its 24-bit escapes                                                                       |
+| `VERIFY_RUN=<id> $V stylus <flavor>`      | The Stylus bundle parses, bundles every userstyle, and every style imports this flavor's lib gist and no other flavor's                                                                                   |
+| `VERIFY_RUN=<id> $V cleanup`              | Removes the work dir and records `git status` after the run                                                                                                                                               |
 
 Each subcommand after `render` reads the scratch render, so run `render` first. Feature recipes live in `features/`; start at `features/README.md`.
 

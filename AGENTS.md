@@ -77,7 +77,7 @@ site's port grid like any other.
 
 `scripts/bundle.py` packs `themes/userstyles/styles/*/style.user.less` into a single Stylus import JSON at
 `themes/dist/stylus/<flavor>.json`. Style sources are single-copy: every `style.user.less` `@import`s the
-*morok* lib gist, and per-flavor output comes from `--rewrite-import OLD_URL NEW_URL`, which swaps that
+_morok_ lib gist, and per-flavor output comes from `--rewrite-import OLD_URL NEW_URL`, which swaps that
 import for the popil or vatra gist.
 
 ## Palettes

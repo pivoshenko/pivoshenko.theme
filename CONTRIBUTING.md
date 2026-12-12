@@ -61,25 +61,25 @@ This project needs [uv](https://docs.astral.sh/uv) with Python 3.15 for the pale
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
-| Command | What it does |
-| --- | --- |
-| `just install` | Runs `install-package` |
-| `just install-package` | Installs the Python dependencies, including every group and extra |
-| `just format` | Runs `format-package` |
-| `just format-package` | Formats the Python code with [Ruff](https://docs.astral.sh/ruff) |
-| `just lint` | Runs `lint-package` |
-| `just lint-package` | Lints and type-checks the Python code with Ruff and [ty](https://docs.astral.sh/ty) |
-| `just audit` | Runs `audit-package` and `audit-leaks` |
-| `just audit-package` | Checks the dependencies for known vulnerabilities (uv) |
-| `just audit-leaks` | Scans the git history for leaked secrets with betterleaks |
-| `just test` | Runs `test-package` |
-| `just test-package` | Runs the Python tests |
-| `just build` | Runs `build-package` |
-| `just build-package` | Renders the morok, popil and vatra palettes into `themes/dist` |
-| `just check` | Runs `lint`, `audit`, `test`, and `build` in sequence |
-| `just refresh` | Runs `install`, `update`, `format`, then `check` |
-| `just update` | Runs `update-package` |
-| `just update-package` | Upgrades the Python dependencies |
+| Command                | What it does                                                                        |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `just install`         | Runs `install-package`                                                              |
+| `just install-package` | Installs the Python dependencies, including every group and extra                   |
+| `just format`          | Runs `format-package`                                                               |
+| `just format-package`  | Formats the Python code with [Ruff](https://docs.astral.sh/ruff)                    |
+| `just lint`            | Runs `lint-package`                                                                 |
+| `just lint-package`    | Lints and type-checks the Python code with Ruff and [ty](https://docs.astral.sh/ty) |
+| `just audit`           | Runs `audit-package` and `audit-leaks`                                              |
+| `just audit-package`   | Checks the dependencies for known vulnerabilities (uv)                              |
+| `just audit-leaks`     | Scans the git history for leaked secrets with betterleaks                           |
+| `just test`            | Runs `test-package`                                                                 |
+| `just test-package`    | Runs the Python tests                                                               |
+| `just build`           | Runs `build-package`                                                                |
+| `just build-package`   | Renders the morok, popil and vatra palettes into `themes/dist`                      |
+| `just check`           | Runs `lint`, `audit`, `test`, and `build` in sequence                               |
+| `just refresh`         | Runs `install`, `update`, `format`, then `check`                                    |
+| `just update`          | Runs `update-package`                                                               |
+| `just update-package`  | Upgrades the Python dependencies                                                    |
 
 This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there: it lints, audits, tests and builds the renderer and scans for leaked secrets on every change, and deploys `theme.pivoshenko.dev` from release tags.
 
@@ -124,7 +124,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 - **type** - one of the prefixes from the table below
 - **scope** - the module, command, or area being changed (e.g. `theme`, `palettes`, `userstyles`, `just`, `deps`, `readme`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
-- **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
+- **body** - optional; use it to explain _why_, not _what_; wrap at 72 characters
 
 **Type prefixes**
 
