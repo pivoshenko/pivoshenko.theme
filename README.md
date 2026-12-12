@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pivoshenko/pivoshenko.theme/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
   <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
 </p>
 
@@ -139,6 +138,7 @@ app's own colors.
    ```
 
    Substitute `<flavor>` with `morok`, `popil`, or `vatra`
+
 3. Enable the theme in the client
 
 </details>
@@ -357,13 +357,13 @@ For [Next.js](https://github.com/vercel/next.js) / [Tailwind](https://github.com
 
 ```ts
 // tailwind.config.ts
-import type { Config } from 'tailwindcss'
-import flavor from './path/to/themes/dist/tailwind/<flavor>.js' // morok | popil | vatra
+import type { Config } from "tailwindcss";
+import flavor from "./path/to/themes/dist/tailwind/<flavor>.js"; // morok | popil | vatra
 
 export default {
   presets: [flavor],
-  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
-} satisfies Config
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+} satisfies Config;
 ```
 
 Exposes `colors.<flavor>.<token>` (e.g. `bg-morok-base`, `text-popil-peach`) plus a JetBrains Mono font stack and `darkMode: 'class'`.
@@ -378,9 +378,12 @@ Exposes `colors.<flavor>.<token>` (e.g. `bg-morok-base`, `text-popil-peach`) plu
 For plain-CSS surfaces and design-system docs.
 
 ```css
-@import url('/path/to/themes/dist/css-vars/<flavor>.css'); /* morok | popil | vatra */
+@import url("/path/to/themes/dist/css-vars/<flavor>.css"); /* morok | popil | vatra */
 
-.button { background: var(--morok-blue); color: var(--morok-text); }
+.button {
+  background: var(--morok-blue);
+  color: var(--morok-text);
+}
 ```
 
 Every palette token becomes a `--<flavor>-<token>` custom property on `:root`.
