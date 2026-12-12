@@ -9,7 +9,6 @@ Python + [uv](https://docs.astral.sh/uv) for `scripts/`, [`just`](https://github
 ## Docs
 
 - `CONTRIBUTING.md` - setup, the `just` table, branch, commit and pull request rules
-- `docs/deployment/ci_cd.md` - the CI and Deploy workflows, their triggers and jobs
 
 ## Landmines
 

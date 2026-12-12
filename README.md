@@ -8,12 +8,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pivoshenko/pivoshenko.theme/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/pivoshenko/pivoshenko.theme/ci.yaml?style=flat-square&logo=github&logoColor=white&label=CI&color=0a6847"></a>
   <a href="https://github.com/pivoshenko/pivoshenko.theme/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
   <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
 </p>
 
 ## Overview
+
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here.
 
 Minimal dark themes that look the same in every tool, shipped in three flavors:
 

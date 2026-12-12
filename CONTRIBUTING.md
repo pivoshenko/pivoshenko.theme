@@ -57,7 +57,7 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This project needs [uv](https://docs.astral.sh/uv) with Python 3.15 for the palette renderer, plus [betterleaks](https://github.com/betterleaks/betterleaks) and [zizmor](https://github.com/zizmorcore/zizmor) for `just audit`.
+This project needs [uv](https://docs.astral.sh/uv) with Python 3.15 for the palette renderer, plus [betterleaks](https://github.com/betterleaks/betterleaks) for `just audit`.
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
@@ -69,10 +69,9 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just format-package` | Formats the Python code with [Ruff](https://docs.astral.sh/ruff) |
 | `just lint` | Runs `lint-package` |
 | `just lint-package` | Lints and type-checks the Python code with Ruff and [ty](https://docs.astral.sh/ty) |
-| `just audit` | Runs `audit-package`, `audit-leaks`, and `audit-workflows` |
+| `just audit` | Runs `audit-package` and `audit-leaks` |
 | `just audit-package` | Checks the dependencies for known vulnerabilities (uv) |
 | `just audit-leaks` | Scans the git history for leaked secrets with betterleaks |
-| `just audit-workflows` | Audits the GitHub Actions workflows with zizmor |
 | `just test` | Runs `test-package` |
 | `just test-package` | Runs the Python tests |
 | `just build` | Runs `build-package` |
@@ -82,6 +81,8 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just update` | Runs `update-package` |
 | `just update-package` | Upgrades the Python dependencies |
 
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there: it lints, audits, tests and builds the renderer and scans for leaked secrets on every change, and deploys `theme.pivoshenko.dev` from release tags.
+
 1. Fork the repository and clone your fork locally
 2. Create a branch using the naming pattern described below
 3. Make your changes, then run `just check` before opening a pull request
@@ -89,7 +90,7 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
 
-What CI runs, and what redeploys theme.pivoshenko.dev, are in [`docs/deployment/ci_cd.md`](docs/deployment/ci_cd.md).
+There are no GitHub Actions workflows, so `just check` locally is the whole gate.
 
 ### Branches
 
@@ -156,7 +157,6 @@ build(just): scan git history for leaks with betterleaks
 - Fill out the pull request template completely
 - Keep the pull request focused and scoped to one change set
 - Ensure tests and checks pass before requesting review
-- CI must be green before a pull request is merged
 - Update documentation when behavior or interfaces change
 - Respond to review feedback and keep the branch up to date with the target branch
 
