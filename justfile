@@ -44,7 +44,7 @@ format-package:
     uv run ruff format .
 
 install-package:
-    uv sync --all-groups --all-extras
+    uv sync --locked --all-groups --all-extras
 
 lint-package:
     uv run ruff check .
