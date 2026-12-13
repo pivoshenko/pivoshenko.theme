@@ -1,4 +1,3 @@
-# the private monorepo only: the public mirror has no site/
 mod? site
 
 morok_lib_url := "https://gist.githubusercontent.com/pivoshenko/a4b48bfdc60be6a6a35ea5f3da732be1/raw/de01ccf4193989fb3731e3eeac80111d3044f488/lib.less"
