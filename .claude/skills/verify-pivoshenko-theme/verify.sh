@@ -176,8 +176,12 @@ cmd_preview() {
     chrome="$(chrome_bin)"; [ -n "$chrome" ] || die "chrome/chromium not installed"
     local flags=(--headless=new --disable-gpu --no-first-run --no-default-browser-check
         --disable-extensions "--user-data-dir=$WORK/chrome-profile" --window-size=1280,1500)
-    "$chrome" "${flags[@]}" "--screenshot=$EVID/preview-$f.png" "file://$html" > "$EVID/chrome-$f.log" 2>&1
-    "$chrome" "${flags[@]}" --dump-dom "file://$html" > "$EVID/preview-$f.dom.html" 2>> "$EVID/chrome-$f.log"
+    # Bound each Chrome call: on hosts without a working display/GPU stack the screenshot call can
+    # hang forever. timeout kills it (exit 124) and the checks below report the failure
+    local tmo=(); command -v timeout >/dev/null 2>&1 && tmo=(timeout "${VERIFY_CHROME_TIMEOUT:-60}")
+    "${tmo[@]}" "$chrome" "${flags[@]}" "--screenshot=$EVID/preview-$f.png" "file://$html" > "$EVID/chrome-$f.log" 2>&1 \
+        || echo "WARN: chrome screenshot exited $? (124 = timed out)" | tee -a "$EVID/chrome-$f.log"
+    "${tmo[@]}" "$chrome" "${flags[@]}" --dump-dom "file://$html" > "$EVID/preview-$f.dom.html" 2>> "$EVID/chrome-$f.log" || true
     [ -s "$EVID/preview-$f.png" ] || die "no screenshot written (log: $EVID/chrome-$f.log)"
     grep -q "<title>$f - preview</title>" "$EVID/preview-$f.dom.html" || die "DOM title is not '$f - preview'"
     local name hex missing=0
