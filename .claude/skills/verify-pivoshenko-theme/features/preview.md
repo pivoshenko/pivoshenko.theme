@@ -28,6 +28,7 @@ Preconditions:
 
 ## Gotchas
 
+- Each Chrome call is capped at `VERIFY_CHROME_TIMEOUT` seconds (default 60). On a Linux host with no display, GPU, or dbus, `--screenshot` can hang until killed while `--dump-dom` still works; the helper then warns `chrome screenshot exited 124`, fails with `no screenshot written`, and the PNG is unverified. Report that as a skip of the Look check, not a pass. Before retrying, check for a leftover headless `chrome` process from the hung call and kill it
 - Chrome prints `Trying to load the allocator multiple times` to stderr on macOS. It is noise and lands in `evidence/chrome-<flavor>.log`
 - The screenshot proves only that something rendered. The DOM hex check is what ties it to the palette
 - Long hex labels in the role cards are clipped at 1280px wide; that is the page layout, not a render bug
